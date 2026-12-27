@@ -2,18 +2,18 @@
   "active_character": "nangong_wan",
   "scene_theme": "jade_mist",
   "view_mode": "cg3d",
-  "sim_time": "2026-12-28T05:42:03+08:00",
+  "sim_time": "2026-12-28T11:25:34+08:00",
   "age_days": 1,
-  "ticks": 2,
+  "ticks": 3,
   "characters": {
     "nangong_wan": {
       "level": 10,
-      "xp": 62,
+      "xp": 96,
       "spirit": 100,
       "affinity": 100,
       "focus": 100,
       "interactions": 15,
-      "quote": "“大道漫漫，只要道心不灭，你我终有重逢之日。”"
+      "quote": "“师弟，闭关虽要紧，也莫忘了保重道体。”"
     },
     "zi_ling": {
       "level": 3,
@@ -84,6 +84,12 @@
     "huanglong_dan"
   ],
   "diary": [
+    {
+      "time": "2026-12-28 07:25",
+      "actor": "聚灵阵",
+      "character": "南宫婉",
+      "text": "洞府聚灵阵自动运转 4 时辰，南宫婉 吐纳天地灵气，修为 +34。"
+    },
     {
       "time": "2026-12-28 01:42",
       "actor": "聚灵阵",
@@ -227,12 +233,6 @@
       "actor": "道友",
       "character": "南宫婉",
       "text": "仙光流转，迎请【南宫婉 · 掩月仙子 · 素女轮回】登临白玉莲台。"
-    },
-    {
-      "time": "2026-12-27 19:35",
-      "actor": "道友",
-      "character": "董萱儿",
-      "text": "仙光流转，迎请【董萱儿 · 红拂爱女 · 绯霞绝色】登临白玉莲台。"
     }
   ]
 }
