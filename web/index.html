@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>凡人修仙传 · 3D 仙境道侣洞府</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fullscreen Three.js 3D WebGL Canvas -->
+  <canvas id="sceneCanvas"></canvas>
+
+  <!-- Subtle cinematic vignette overlay -->
+  <div class="vignette"></div>
+
+  <!-- Top Header Bar -->
+  <header class="top-bar ui-chrome">
+    <div class="brand">
+      <div class="brand-sigil">仙</div>
+      <div>
+        <h1>凡人修仙传 · 3D 仙境道侣洞府</h1>
+        <p class="subtitle">Three.js WebGL 实时 3D 仙境 × 八大出圈女修 3D CG 精模 × 渡劫养成</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="mode-switch">
+        <button id="btnModeCG" class="seg-btn active" title="3D CG 影视精模 + 3D 仙境法阵与法宝">✨ 3D 仙境精模</button>
+        <button id="btnMode3D" class="seg-btn" title="360° 真 3D 模型展台，支持拖入外部 .glb/.gltf">🗿 360° 真 3D 展台</button>
+      </div>
+      <button id="btnUploadGlb" class="ghost-btn" title="导入本地 .glb/.gltf 专业 3D 角色模型">📦 导入 .GLB 模型</button>
+      <input id="glbInput" type="file" accept=".glb,.gltf" hidden />
+      <button id="btnAutoRotate" class="ghost-btn active" title="镜头轻柔环绕">🔄 自动环绕</button>
+      <button id="btnHideUI" class="ghost-btn" title="隐藏界面纯享 3D 仙境">👁️ 纯享模式</button>
+    </div>
+  </header>
+
+  <!-- Floating button to restore UI in pure view mode -->
+  <button id="btnShowUI" class="restore-ui-btn hidden">✨ 显示洞府界面</button>
+
+  <!-- Left Panel: 8 Iconic Female Characters Roster -->
+  <aside class="panel left-panel ui-chrome">
+    <div class="panel-head">
+      <span>🌸 凡人八美 · 仙籍名录</span>
+      <small>点击切换 3D 降临</small>
+    </div>
+    <div id="rosterList" class="roster-list"></div>
+  </aside>
+
+  <!-- Right Panel: Active Character Stats, Camera, Theme & Treasures -->
+  <aside class="panel right-panel ui-chrome">
+    <div class="char-banner">
+      <div class="char-title-row">
+        <h2 id="charName">南宫婉</h2>
+        <span id="charRealm" class="realm-badge">结丹期 · 第6重</span>
+      </div>
+      <div id="charAlias" class="char-alias">掩月仙子 · 素女轮回</div>
+      <div class="char-meta">
+        <span>🏔️ <strong id="charSect">掩月宗</strong></span>
+        <span>⚔️ <strong id="charArtifact">朱雀环</strong></span>
+      </div>
+      <p id="charBio" class="char-bio"></p>
+    </div>
+
+    <div class="stats-block">
+      <div class="stat-row">
+        <span>✨ 修为进度</span>
+        <span id="statXpText">20 / 285</span>
+      </div>
+      <div class="bar"><div id="barXp" class="bar-fill gold"></div></div>
+
+      <div class="stat-row">
+        <span>💠 灵力充盈</span>
+        <span id="statSpiritText">88%</span>
+      </div>
+      <div class="bar"><div id="barSpirit" class="bar-fill cyan"></div></div>
+
+      <div class="stat-row">
+        <span>❤️ 道心羁绊</span>
+        <span id="statAffText">72%</span>
+      </div>
+      <div class="bar"><div id="barAff" class="bar-fill rose"></div></div>
+
+      <div class="stat-row">
+        <span>🪷 心境澄明</span>
+        <span id="statFocusText">90%</span>
+      </div>
+      <div class="bar"><div id="barFocus" class="bar-fill jade"></div></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label">🎥 3D 镜头预设 & 洞府天象</div>
+    <div class="mini-grid">
+      <button class="mini-btn" data-cam="default">🏛️ 全景道台</button>
+      <button class="mini-btn" data-cam="closeup">🌸 绝美近景</button>
+      <button class="mini-btn" data-cam="low">⚡ 仰视仙姿</button>
+      <button class="mini-btn" data-cam="top">☯️ 俯瞰法阵</button>
+    </div>
+
+    <div class="mini-grid" style="margin-top: 8px;">
+      <button class="mini-btn theme-btn" data-theme="xianjing_night">🌙 星河仙夜</button>
+      <button class="mini-btn theme-btn" data-theme="sunset_peak">🌅 落霞仙峰</button>
+      <button class="mini-btn theme-btn" data-theme="jade_mist">🌿 碧雾灵潭</button>
+      <button class="mini-btn theme-btn" data-theme="crimson_moon">🔴 血月赤霄</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub-tabs">
+      <button class="sub-tab active" data-tab="diary">📜 历练日记</button>
+      <button class="sub-tab" data-tab="treasures">🏺 灵宝阁 (<span id="treasureCount">0</span>)</button>
+    </div>
+    <div id="tabDiary" class="sub-content active"></div>
+    <div id="tabTreasures" class="sub-content"></div>
+  </aside>
+
+  <!-- Bottom Center: Speech Quote + Cultivation Interaction Dock -->
+  <section class="bottom-dock ui-chrome">
+    <div id="toastBar" class="toast-bar">
+      <span id="quoteText">“大道漫漫，只要道心不灭，你我终有重逢之日。”</span>
+    </div>
+    <div id="eventLine" class="event-line hidden"></div>
+
+    <div class="action-bar">
+      <button class="act-btn" data-action="elixir">💊 赐予灵丹</button>
+      <button class="act-btn" data-action="meditate">🧘 聚灵吐纳</button>
+      <button class="act-btn" data-action="spar">🗡️ 祭出法宝</button>
+      <button class="act-btn" data-action="talk">💬 倾心论道</button>
+      <button class="act-btn" data-action="explore">🌌 秘境寻宝</button>
+      <button class="act-btn gold-act" data-action="breakthrough">⚡ 渡劫突破</button>
+      <button id="btnTick" class="act-btn subtle-act" title="模拟 GitHub Actions 自动闭关修炼 4 时辰">⏩ 闭关 +4h</button>
+    </div>
+    <div class="hint-line">左键拖拽 360° 旋转 3D 仙境 · 滚轮缩放镜头 · 支持直接将本地 .glb/.gltf 3D 模型拖入画面替换</div>
+  </section>
+
+  <!-- Drag & Drop Overlay for .glb/.gltf -->
+  <div id="dropOverlay" class="drop-overlay hidden">
+    <div class="drop-box">
+      <div style="font-size: 42px;">🗿</div>
+      <h3>松手即可将 3D 模型请上白玉莲台</h3>
+      <p>支持 .glb / .gltf 格式，自动归一化尺寸并施加仙境电影级三点光效</p>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+name: "🌌 Fanren 3D Autonomous Cultivation"
+
+on:
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "闭关修炼时辰"
+        required: false
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fanren-3d-state
+  cancel-in-progress: false
+
+jobs:
+  cultivate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Advance autonomous cultivation
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          HOURS: ${{ github.event.inputs.hours || '4' }}
+        run: |
+          python scripts/run_cultivate.py tick --hours "$HOURS"
+      - name: Commit updated cultivation state
+        run: |
+          git config user.name "fanren-3d[bot]"
+          git config user.email "fanren-3d[bot]@users.noreply.github.com"
+          git add web/data/state.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "🌌 Autonomous cultivation tick"
+            git push
+          fi
