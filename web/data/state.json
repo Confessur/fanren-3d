@@ -2,13 +2,13 @@
   "active_character": "nangong_wan",
   "scene_theme": "jade_mist",
   "view_mode": "cg3d",
-  "sim_time": "2026-12-28T11:25:34+08:00",
+  "sim_time": "2026-12-28T16:16:57+08:00",
   "age_days": 1,
-  "ticks": 3,
+  "ticks": 4,
   "characters": {
     "nangong_wan": {
       "level": 10,
-      "xp": 96,
+      "xp": 123,
       "spirit": 100,
       "affinity": 100,
       "focus": 100,
@@ -84,6 +84,12 @@
     "huanglong_dan"
   ],
   "diary": [
+    {
+      "time": "2026-12-28 12:16",
+      "actor": "聚灵阵",
+      "character": "南宫婉",
+      "text": "洞府聚灵阵自动运转 4 时辰，南宫婉 吐纳天地灵气，修为 +27。"
+    },
     {
       "time": "2026-12-28 07:25",
       "actor": "聚灵阵",
@@ -227,12 +233,6 @@
       "actor": "道友",
       "character": "紫灵仙子",
       "text": "仙光流转，迎请【紫灵仙子 · 汪凝 · 乱星海第一美女】登临白玉莲台。"
-    },
-    {
-      "time": "2026-12-27 19:35",
-      "actor": "道友",
-      "character": "南宫婉",
-      "text": "仙光流转，迎请【南宫婉 · 掩月仙子 · 素女轮回】登临白玉莲台。"
     }
   ]
 }
