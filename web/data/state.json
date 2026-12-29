@@ -2,18 +2,18 @@
   "active_character": "nangong_wan",
   "scene_theme": "jade_mist",
   "view_mode": "cg3d",
-  "sim_time": "2026-12-29T23:55:45+08:00",
+  "sim_time": "2026-12-30T07:33:35+08:00",
   "age_days": 1,
-  "ticks": 7,
+  "ticks": 8,
   "characters": {
     "nangong_wan": {
       "level": 10,
-      "xp": 217,
+      "xp": 246,
       "spirit": 100,
       "affinity": 100,
       "focus": 100,
       "interactions": 15,
-      "quote": "“朱雀环既出，此间邪魔休想近身半步。”"
+      "quote": "“师弟，闭关虽要紧，也莫忘了保重道体。”"
     },
     "zi_ling": {
       "level": 3,
@@ -84,6 +84,12 @@
     "huanglong_dan"
   ],
   "diary": [
+    {
+      "time": "2026-12-30 03:33",
+      "actor": "聚灵阵",
+      "character": "南宫婉",
+      "text": "洞府聚灵阵自动运转 4 时辰，南宫婉 吐纳天地灵气，修为 +29。"
+    },
     {
       "time": "2026-12-29 19:55",
       "actor": "聚灵阵",
@@ -227,12 +233,6 @@
       "actor": "道友",
       "character": "紫灵仙子",
       "text": "仙光流转，迎请【紫灵仙子 · 汪凝 · 乱星海第一美女】登临白玉莲台。"
-    },
-    {
-      "time": "2026-12-27 19:36",
-      "actor": "道友",
-      "character": "元瑶",
-      "text": "仙光流转，迎请【元瑶 · 魁星绝色 · 碧纱仙子】登临白玉莲台。"
     }
   ]
 }
