@@ -2,18 +2,18 @@
   "active_character": "nangong_wan",
   "scene_theme": "jade_mist",
   "view_mode": "cg3d",
-  "sim_time": "2027-01-01T07:23:30+08:00",
+  "sim_time": "2027-01-01T13:06:32+08:00",
   "age_days": 1,
-  "ticks": 14,
+  "ticks": 15,
   "characters": {
     "nangong_wan": {
       "level": 10,
-      "xp": 434,
+      "xp": 467,
       "spirit": 100,
       "affinity": 100,
       "focus": 100,
       "interactions": 15,
-      "quote": "“这一世修仙之路寂寥漫长，幸好有你并肩同行。”"
+      "quote": "“朱雀环既出，此间邪魔休想近身半步。”"
     },
     "zi_ling": {
       "level": 3,
@@ -84,6 +84,12 @@
     "huanglong_dan"
   ],
   "diary": [
+    {
+      "time": "2027-01-01 09:06",
+      "actor": "聚灵阵",
+      "character": "南宫婉",
+      "text": "洞府聚灵阵自动运转 4 时辰，南宫婉 吐纳天地灵气，修为 +33。"
+    },
     {
       "time": "2027-01-01 03:23",
       "actor": "聚灵阵",
@@ -215,12 +221,6 @@
       "actor": "大哥",
       "character": "南宫婉",
       "text": "南宫婉 轻声言道：“朱雀环既出，此间邪魔休想近身半步。”（道心羁绊 +16）"
-    },
-    {
-      "time": "2026-12-27 19:36",
-      "actor": "大哥",
-      "character": "南宫婉",
-      "text": "南宫婉 祭出本命法宝【朱雀环】演练仙诀，灵光漫天，修为 +42！"
     },
     {
       "time": "2026-12-27 19:36",
